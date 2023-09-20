@@ -19,6 +19,8 @@ Esimerkkejä verkkopeitteistä
 172.16.184.250 | 255.255.0.0 | 16 | 172.16 | 184.250 | 65534
 10.45.27.144 | 255.0.0.0 | 8 | 10 | 54.27.144 | 16 miljoonaa 
 
+### Luokalliset ja luokattomat osoitteet 
+
 Alunperin verkkopeitettä ei tarvittu, vaan IP-osoitteen ensimmäisestä oktetista voitiin päätellä verkko- ja koneosien välinen raja. Kyseessä ovat ns. luokalliset osoitteet. 
 
 * A-luokka 1 - 127 16 miljoonaa konetta / verkko, järjetön määrä yhteen verkkoon
@@ -29,3 +31,10 @@ Alunperin verkkopeitettä ei tarvittu, vaan IP-osoitteen ensimmäisestä oktetis
 
 > 😄 Ja ymmärsivät aikoinaan varata oman koneen sisäiseen liikenteeseen viimeisen A-luokan. Windows-koneiden reititystaulussa ohjataan kaikki 127-alkuisiin osoitteisiin liikenteen yhteen **loopback**-osoitteeseen ´127.0.0.1´eli vedettiin 16 miljoonaa osoitetta kankkulankaivoon.
 
+Jos verkko- ja kone osan raja on muodostettu muuten, kuin 8 bitin välein, kyseessä on luokaton osoite. Esimerkiksi voimme yhdistää kaksi peräkkäistä C-luokan osoitesarjaa yhdeksi n. 500 koneen verkoksi muuttamalla maskia:
+
+Alkuperäiset C-luokat 192.168.2.0/24 voidaan yhdistää verkoksi 192.168.2.0/23. Desimaalimaskiksi tulisi tässä tapauksessa 255.255.254.0. Verkon osoite olisi nyt 192.168.2.0 ja levitysosoite 192.168.3.255. Joissakin ohjelmistoissa ei kuitenkaan voi käyttää osoitteita 192.168.2.255 tai 192.168.3.0, vaikka ne ovat standardin mukaisesti toimivia osoitteita.
+
+Toinen tyypillinen tilanne on minimikokoisen verkon luominen kodin ja operaattoriverkon välille. Siinä on 4 osoitetta: verkon osoite, verkon levitysosoite sekä osoite ADSL-reitittimelle ja sen vastinparille operaattorin päätekeskuksessa. CIDR-maski on ´/30´ ja desimaalimaski ´255.255.255.252´. Todellisuudessa sekä osoite, että maski ovat 32-bittisiä binäärilukuja. Maskissa oleva 1-bitti kertoo, että vastaava bitti osoitteesta kuuluu osoitteen verkko-osaan, 0-bitti taas kertoo sen kuuluvan koneosaan. 
+
+Esim. ´/30´ tai ´255.255.255.252´ maski on todellisuudessa ´11111111111111111111111111111100´. Maskissa ei voi koskaan olla nollia ykkösten välissä, eikä viimeinen bitti voi olla 1. 
