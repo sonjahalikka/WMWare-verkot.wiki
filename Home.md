@@ -62,3 +62,8 @@ NAT-palvelin muuttaa lähiverkon sisällä käytettävät yksityiset IP-osoittee
 Edellisessä kuvassa on tyypillisen kodin tai pienyrityksen verkko. Tietokoneissa käytetään intranet-osoitteita. Reitittimessä on operaattorilta saatu julkinen IP-osoite. Kun työasema lähettää dataa internettiin lähettäjän IP-osoitteen tilalle pannaan reitittimen julkinen IP-osoite. Laitteiden NAT-palvelu on oikeasti NAPT-(Network Address and Port Translation) tai PAT-prosessi (Port Address Transportion). 
 
 Lisää NAT:n toiminnasta löytyy [https://github.com/Raision-seudun-koulutuskuntayhtyma/TADokumentaatio/wiki](https://github.com/Raision-seudun-koulutuskuntayhtyma/TADokumentaatio/wiki)
+
+# Verkkoasetusten muuttaminen VMWaressa
+VMWare Workstation -ohjelman Edit-valikosta löytyvällä **Network Editor**-työkalulla kannattaa muuttaa oman kotikoneen verkot samoiksi, kuin koulussa. Silloin kopioidut virtuaalikoneet toimivat suoraan ilman asetusmuutoksia. Asetusten muuttaminen vaatii pääkäyttöoikeudet paikalliseen koneeseen.
+
+
