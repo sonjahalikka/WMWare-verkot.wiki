@@ -56,3 +56,5 @@ Internetissä käytetään ns. hierarkisia nimiä, jotka nimeävät yleensä kon
 
 ### NAT-palvelin
 NAT-palvelin muuttaa lähiverkon sisällä käytettävät yksityiset IP-osoitteet julkisiksi IP-osoitteiksi silloin, kun lähiverkosta liikennöidään internettiin. Monissa organisaatioissa palvelua käytetään myös omien sisäisten lähiverkkojen välillä liikennoitäessä. Palvelua käytetään IPv4 osoitteiden kanssa, koska niitä ei riitä enää kaikille maailman internettiin liitetyille koneille. IPv6, jossa osoitteessa on 128 bittiä, ei käytä NAT-palvelua. 
+
+![kotiverkko](https://github.com/sonjahalikka/WMWare-verkot/assets/122718291/38ea7ca5-29a8-4bd7-8519-040792c9b3be)
