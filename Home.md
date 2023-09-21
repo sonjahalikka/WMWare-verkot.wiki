@@ -39,8 +39,20 @@ Toinen tyypillinen tilanne on minimikokoisen verkon luominen kodin ja operaattor
 
 Esim. ´/30´ tai ´255.255.255.252´ maski on todellisuudessa ´11111111111111111111111111111100´. Maskissa ei voi koskaan olla nollia ykkösten välissä, eikä viimeinen bitti voi olla 1. 
 
+### Yksityiset ja julkiset osoitteet
+Yksityisiä (private, intranet) osoitteita ei omista kukaan, vaan kaikki halukkaat voivat käyttää niitä omien sisäisten verkkojensa laitteissa. Tästä syystä niillä ei voi suoraan käydä internet-liikennettä, vaan ne on vaihdettava NAT-palvelussa julkisiksi IP-osoitteiksi (public, internet). Julkiset IP-osoitteet on ostettava ja rekisteröitävä niitä käyttävälle organisaatiolle. Myös yksityishenkilö voi ostaa itselleen osoitteen. Käytännössä yksityishenkilö käyttää oman operaattorinsa julkista IP-osoitetta. Se voi olla muuttumaton (kiinteä, static) tai muuttuva (dynaaminen), jolloin se saadaan operaattorin DHCP-palvelimelta.
+
+Yksityiset osoitteet:
+*A-luokka 10.0.0.0/8 /1 kpl à 16 miljoonaa konetta)
+*B-luokat 172.16.0.0/16 - 172.31.0.0/16 (16kpl à 65 000 konetta)
+*C-luokat 192.168.0.0/24 - 192.168.255.0/24 (256 kpl à 250 konetta)
+
+
 ### DNS-palvelin
 Domain Name Services on koko internetin kattava hajautettu tietokanta, josta löytyvät verkkojen ja koneiden nimet ja niitä vastaavat IP-osoitteet. Jokaisella internetiin näkyvällä verkolla pitää olla DNS-palvelin, joka tuntee tämän verkon koneiden nimet ja IP-osoitteet. DNS-palvelimen ei tarvitse olla fyysisesti samassa verkossa, vaan sen voi ostaa palveluna omalta operaattorilta. Yleensä organisaatiot asentavat DNS-palvelimen myös sisäisiin verkkoihinsa, joiden ei haluta näkyvän internettiin. Tähän tarkoitukseen luodaan verkkotyyppi, joka ei sisälly internetin hierarkiaan esim. ´.intra´ tai ´.local´.
 
 #### Domain-nimet
 Internetissä käytetään ns. hierarkisia nimiä, jotka nimeävät yleensä koneen, omistavan organisaation ja verkon tyypin. Esim. ´www.raseko.fi' DNS nimessä www on koneen nimi, raseko on organisaation nimi, ja verkon tyyppi on kansallinen (suomalainen) verkko. Nimi voidaan muodostaa myös pidemmäksi esim ´www.europe.bigcompany.com´, jossa on mukana organisaatioyksikkö (OU) europe tai lyhemmäksi esim. ´www.fi´, jossa on vain organisaatio (www) ja verkon tyyppi. 
+
+### NAT-palvelin
+NAT-palvelin muuttaa lähiverkon sisällä käytettävät yksityiset IP-osoitteet julkisiksi IP-osoitteiksi silloin, kun lähiverkosta liikennöidään internettiin. Monissa organisaatioissa palvelua käytetään myös omien sisäisten lähiverkkojen välillä liikennoitäessä. Palvelua käytetään IPv4 osoitteiden kanssa, koska niitä ei riitä enää kaikille maailman internettiin liitetyille koneille. IPv6 
